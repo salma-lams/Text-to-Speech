@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Text to Speech + Download • Dymaplay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+:root {
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --accent: linear-gradient(135deg, #8b5cf6, #10b981);
+  --accent-hover: linear-gradient(135deg, #7c3aed, #059669);
+  --text: #1f2937;
+  --border: #e5e7eb;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background: radial-gradient(circle at top right, #f5f3ff 0%, var(--bg) 100%);
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+
+.container {
+  width: 380px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  border: 1.5px solid var(--border);
+  text-align: center;
+}
+
+h1 {
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-bottom: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  font-size: 1rem;
+  resize: none;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  background: #fafafa;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+a.download-btn {
+  display: none;
+  text-decoration: none;
+  margin-top: 12px;
+  background: var(--accent);
+  padding: 10px;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+a.download-btn:hover {
+  background: var(--accent-hover);
+}
+
+.footer {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Text to Speech</h1>
+  <p>Type text, select voice, and download as MP3 🎧</p>
+
+  <textarea id="textInput" placeholder="Write something..."></textarea>
+
+  <select id="language">
+    <option value="en-us">English (US)</option>
+    <option value="en-gb">English (UK)</option>
+    <option value="fr-fr">French</option>
+    <option value="es-es">Spanish</option>
+    <option value="ar-sa">Arabic</option>
+  </select>
+
+  <select id="voiceType">
+    <option value="Linda">Female Voice</option>
+    <option value="John">Male Voice</option>
+  </select>
+
+  <button onclick="generateSpeech()">Speak & Generate</button>
+
+  <audio id="audioPlayer" controls style="width:100%; margin-top:12px; display:none;"></audio>
+  <a id="downloadBtn" class="download-btn" download="speech.mp3">Download MP3</a>
+
+  <div class="footer">© 2025 Dymaplay</div>
+</div>
+
+<script>
+async function generateSpeech() {
+  const text = document.getElementById("textInput").value.trim();
+  const lang = document.getElementById("language").value;
+  const voice = document.getElementById("voiceType").value;
+  const audioPlayer = document.getElementById("audioPlayer");
+  const downloadBtn = document.getElementById("downloadBtn");
+
+  if (!text) {
+    alert("Please type something first.");
+    return;
+  }
+
+  const apiKey = "cd7b1e1057a445eeb8a7fede0d1eab8c"; // VoiceRSS API key
+  const url = `https://api.voicerss.org/?key=${apiKey}&hl=${lang}&v=${voice}&src=${encodeURIComponent(text)}&c=MP3&f=44khz_16bit_stereo`;
+
+  try {
+    audioPlayer.src = url;
+    audioPlayer.style.display = "block";
+    audioPlayer.play();
+
+    downloadBtn.href = url;
+    downloadBtn.style.display = "inline-block";
+  } catch (error) {
+    alert("Something went wrong. Check your API key or connection.");
+    console.error(error);
+  }
+}
+</script>
+
+</body>
+</html>
